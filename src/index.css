@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lato:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #171717;
+  --color-surface: #2B2B2B;
+  --color-primary: #7C8B9C;
+  --color-accent: #C4D1DF;
+  --color-text: #EAEAEA;
+  --color-muted: #6C757D;
+  
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Lato", sans-serif;
+
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-typing: typing 5s steps(13, end), blink-caret .5s step-end infinite alternate;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 13.20ch; }
+  }
+  @keyframes blink-caret {
+    50% { border-color: transparent; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text font-body antialiased;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .geometric-border {
+    @apply border border-muted/20 relative;
+  }
+
+  .geometric-border::before {
+    content: '';
+    @apply absolute -top-px -left-px w-2 h-2 border-t border-l border-accent;
+  }
+
+  .geometric-border::after {
+    content: '';
+    @apply absolute -bottom-px -right-px w-2 h-2 border-b border-r border-accent;
+  }
+
+  /* Selected Component: Card Styles */
+  .card {
+    --bg-col: #171717;
+    --space-col: #2B2B2B;
+    --galaxy-col: #7C8B9C;
+    @apply bg-surface p-8 rounded-none border border-muted/30 flex flex-col gap-6 relative overflow-hidden transition-all duration-300 hover:border-accent/50;
+  }
+
+  .card .heading {
+    @apply text-2xl font-heading font-bold text-text uppercase tracking-widest;
+  }
+
+  .card .heading span {
+    @apply text-primary;
+  }
+
+  .card .content {
+    @apply flex flex-col gap-4;
+  }
+
+  .card .item {
+    @apply flex items-center gap-4 p-3 bg-background/50 border border-muted/20 transition-all hover:bg-background hover:border-primary/50 cursor-pointer;
+  }
+
+  .card button {
+    @apply mt-4 py-3 px-6 bg-primary text-background font-bold uppercase tracking-tighter transition-all hover:bg-accent hover:tracking-widest active:scale-95;
+  }
+
+  /* Selected Component: Loader Styles */
+  .animation-loader {
+    @apply font-mono font-bold text-xl border-r-2 border-text whitespace-nowrap overflow-hidden mx-auto my-8;
+    width: 13.20ch;
+    animation: var(--animate-typing);
+  }
+}
